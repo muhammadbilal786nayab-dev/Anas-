@@ -1,0 +1,611 @@
+```html
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نیا سال 2027 مبارک — اسما جبین</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Nastaliq Urdu & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#08080a',
+            cardDark: '#121216',
+            gold: '#d4af37',
+            cream: '#f3e5ab',
+            softWhite: '#f5f2eb',
+            mutedText: '#a8a29e',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Reset & Theme */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #08080a;
+      color: #f5f2eb;
+      font-family: 'Playfair Display', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* Typography for Urdu Text */
+    .urdu-text {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      direction: rtl;
+      line-height: 2.9;
+      word-spacing: 2px;
+    }
+
+    /* Subtle Ambient Canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glass Card Styling */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(22, 22, 28, 0.94) 0%, rgba(14, 14, 18, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(243, 229, 171, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Message Bubbles on Page 2 */
+    .urdu-bubble {
+      background: #121216;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 1.25rem;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Glowing Gold Primary Button */
+    .glow-btn {
+      background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 100%);
+      color: #08080a;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glow-btn:hover {
+      box-shadow: 0 10px 32px rgba(212, 175, 55, 0.48);
+      transform: translateY(-1px);
+    }
+    .glow-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Stage Perspective for 3D Letter Transitions */
+    .stage {
+      perspective: 1200px;
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-view {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .page-view.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg) scale(1);
+    }
+
+    @keyframes letterExit {
+      0% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-20px) rotateX(12deg) scale(0.96);
+      }
+    }
+
+    @keyframes letterEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) rotateX(-18deg) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+      }
+    }
+
+    .page-view.is-exiting {
+      display: flex;
+      pointer-events: none;
+      animation: letterExit 0.35s ease forwards;
+    }
+
+    .page-view.is-entering {
+      display: flex;
+      pointer-events: none;
+      animation: letterEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Lightweight Floating Golden Envelope during Transition */
+    .flying-envelope {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @keyframes envelopeDrift {
+      0% {
+        opacity: 0;
+        transform: translate(-35vw, 18vh) rotate(-18deg) scale(0.6);
+      }
+      35% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1.15);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(35vw, -20vh) rotate(16deg) scale(0.55);
+      }
+    }
+
+    .flying-envelope.show {
+      visibility: visible;
+      animation: envelopeDrift 0.85s ease-in-out forwards;
+    }
+
+    /* Gentle Floating Animation for Envelope Icon */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-soft {
+      animation: floatSoft 3.2s ease-in-out infinite;
+    }
+
+    /* Polaroid Photo Cards */
+    .polaroid-card {
+      background: linear-gradient(155deg, #1b1b22 0%, #101014 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .polaroid-card:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: rgba(243, 229, 171, 0.75);
+    }
+
+    .photo-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 6, 8, 0.94);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    /* Couple Hug SVG Animation */
+    @keyframes walkRight {
+      0%, 100% { transform: translateX(0); }
+      45%, 70% { transform: translateX(24px); }
+    }
+    @keyframes walkLeft {
+      0%, 100% { transform: translateX(0); }
+      45%, 70% { transform: translateX(-24px); }
+    }
+    @keyframes heartFloat {
+      0%, 35%, 100% { transform: translateY(6px) scale(0.4); opacity: 0; }
+      55%, 75% { transform: translateY(-8px) scale(1.1); opacity: 1; }
+    }
+    .couple-left { animation: walkRight 4s ease-in-out infinite; }
+    .couple-right { animation: walkLeft 4s ease-in-out infinite; }
+    .hug-heart { transform-origin: center; animation: heartFloat 4s ease-in-out infinite; }
+
+    /* Falling Flowers / Rose Petals Animation */
+    #petalsLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-12vh) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(48vh) translateX(var(--sway, 35px)) rotate(180deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(112vh) translateX(calc(var(--sway, 35px) * -0.6)) rotate(360deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    .falling-petal {
+      position: absolute;
+      top: -10vh;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: petalFall var(--duration, 6s) linear forwards;
+    }
+
+    /* Grand Romantic Love Finale Overlay */
+    .love-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: radial-gradient(circle at center, rgba(18, 14, 10, 0.92) 0%, rgba(6, 6, 8, 0.96) 100%);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .love-overlay.open {
+      display: flex;
+      animation: overlayFadeIn 0.45s ease forwards;
+    }
+
+    @keyframes overlayFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes lovePopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.75) translateY(24px);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.04) translateY(-4px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .love-card {
+      animation: lovePopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      margin: auto;
+    }
+
+    @keyframes goldGlowPulse {
+      0%, 100% {
+        text-shadow: 0 0 18px rgba(229, 193, 88, 0.45), 0 0 36px rgba(212, 175, 55, 0.25);
+      }
+      50% {
+        text-shadow: 0 0 28px rgba(243, 229, 171, 0.8), 0 0 54px rgba(212, 175, 55, 0.45);
+      }
+    }
+
+    .love-headline {
+      animation: goldGlowPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Full-Screen Dedicated Cinematic Video Overlay Modal */
+    .video-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      background: radial-gradient(circle at center, rgba(16, 14, 10, 0.96) 0%, rgba(5, 5, 7, 0.98) 100%);
+      backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .video-overlay.open {
+      display: flex;
+      animation: overlayFadeIn 0.4s ease forwards;
+    }
+
+    .video-frame-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      background: #08080a;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), 0 0 25px rgba(212, 175, 55, 0.15);
+    }
+
+    .journey-video-el {
+      width: 100%;
+      max-height: 62vh;
+      display: block;
+      background: #050507;
+      outline: none;
+    }
+
+    /* Highlighted Pulsing Gold CTA for Journey Video Button */
+    @keyframes goldCtaPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(243, 210, 142, 0.45), 0 0 36px rgba(200, 157, 84, 0.25);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(243, 210, 142, 0.78), 0 0 52px rgba(200, 157, 84, 0.45);
+        transform: scale(1.02);
+      }
+    }
+
+    .journey-cta-btn {
+      background: linear-gradient(135deg, #f3d28e, #c89d54);
+      color: #0b0b0e;
+      font-weight: 700;
+      border: 1px solid #f3e5ab;
+      animation: goldCtaPulse 2.2s ease-in-out infinite;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .journey-cta-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px) scale(1.02);
+    }
+    .journey-cta-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="relative">
+  <!-- Background Gold Particles Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Floating Golden Envelope Overlay for Page Transitions -->
+  <div id="flyingEnvelope" class="flying-envelope" aria-hidden="true">
+    <span class="text-5xl drop-shadow-[0_0_20px_rgba(212,175,55,0.75)]">✉️</span>
+  </div>
+
+  <!-- Main Mobile-First Container -->
+  <main class="relative z-10 w-full max-w-md mx-auto min-h-screen flex flex-col px-4 pt-6 pb-8">
+
+    <!-- 3D Perspective Stage -->
+    <div class="stage">
+
+      <!-- =========================================================
+           PAGE 1: ENVELOPE OPENING
+      ========================================================== -->
+      <section id="page1" class="page-view active flex-1 items-center justify-center text-center">
+        <div class="glass-card w-full rounded-3xl p-8 flex flex-col items-center">
+          <div class="float-soft w-24 h-24 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center mb-6 shadow-xl">
+            <span class="text-4xl">💌</span>
+          </div>
+
+          <p class="text-xs tracking-[0.25em] uppercase text-cream mb-3" dir="ltr">Happy New Year 2027</p>
+          <h1 class="urdu-text text-2xl font-bold text-softWhite mb-3">نیا سال 2027 مبارک</h1>
+          <p class="urdu-text text-sm text-cream mb-8">
+            اسما جبین کے نام — انس بلال کی طرف سے
+          </p>
+
+          <button
+            type="button"
+            onclick="goToPage(2)"
+            class="glow-btn w-full py-4 px-6 rounded-full font-semibold flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span class="urdu-text text-base leading-none pb-1">کھولیں</span>
+            <span aria-hidden="true">✨</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 2: دل کی باتیں (STRICTLY ALL 6 BUBBLES)
+      ========================================================== -->
+      <section id="page2" class="page-view pb-4">
+        <div class="text-center mb-6">
+          <p class="text-xs tracking-widest uppercase text-cream" dir="ltr">From Anas Bilal</p>
+          <h2 class="urdu-text text-xl font-bold text-softWhite mt-1">دل کی باتیں</h2>
+        </div>
+
+        <!-- Bubble 1 -->
+        <div class="urdu-bubble border-r-4 border-r-gold">
+          <p class="urdu-text text-sm text-softWhite text-right">
+            یہ سال اس لیے بہت خوبصورت تھا کیونکہ اس سال میں آپ مجھے ملیں۔
+          </p>
+        </div>
+
+        <!-- Bubble 2 -->
+        <div class="urdu-bubble border-r-4 border-r-cream">
+          <p class="urdu-text text-sm text-softWhite text-right">
+            مجھے وہ رات زندگی میں کبھی نہیں بھولے گی جب آپ نے مجھے بولا تھا کہ اوپر چادر کر لو، ٹھنڈ لگ رہی ہوگی آپ کو، بائیک پہ جا رہے ہیں۔
+          </p>
+        </div>
+
+        <!-- Bubble 3 -->
+        <div class="urdu-bubble border-r-4 border-r-gold">
+          <p class="urdu-text text-sm text-softWhite text-right">
+            میرا پہلا میسج جب میں نے آپ کو میسج کیا تھا اس امید میں کہ انشاءاللہ ایک دن آپ میری زندگی کا حصہ بن جائیں گی اور مجھے خوشی ہے کہ آج میں اس لمحے کے بہت قریب ہوں۔
+          </p>
+        </div>
+
+        <!-- Bubble 4 -->
+        <div class="urdu-bubble border-r-4 border-r-cream">
+          <p class="urdu-text text-sm text-softWhite text-right">
+            یہ سال 2027 اللہ کرے ہم دونوں کو ایک کر دے، ہمیں بہت خوشیاں دے۔
+          </p>
+        </div>
+
+        <!-- Bubble 5 -->
+        <div class="urdu-bubble border border-gold/40 text-center bg-gold/10">
+          <p class="urdu-text text-sm text-cream font-medium">
+            میری کوجی، میری شہزادی، میری لاڈو، میری پیاری، میری جان، میری زندگی، میرا سکون، میری آنکھوں کی ٹھنڈک، میری جبین، میری اسما۔
+          </p>
+        </div>
+
+        <!-- Bubble 6 -->
+        <div class="urdu-bubble border border-white/15">
+          <p class="urdu-text text-sm text-softWhite text-right">
+            مجھے پتہ ہے آپ کو <span class="font-sans text-cream font-medium" dir="ltr">Black</span> کلر بہت پسند ہے اس لیے اس پورے کارڈ کا <span class="font-sans text-cream font-medium" dir="ltr">Theme</span> میں نے <span class="font-sans text-cream font-medium" dir="ltr">Black</span> کیا ہے۔ ویسے تو نئے سال کی خوشی میں اس کو کوئی سنہرا رنگ یا کوئی پیارا رنگ دینا چاہیے تھا لیکن میری جان کی پسند زیادہ ضروری ہے نا۔
+          </p>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center gap-3 mt-2">
+          <button
+            type="button"
+            onclick="goToPage(3)"
+            class="glow-btn w-full py-3.5 px-5 rounded-full font-semibold flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span class="urdu-text text-sm leading-none pb-0.5">آپ کی یادیں دیکھیں ←</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 3: آپ کی یادیں (ONLY 6 PHOTOS + 1 CAPTION + SVG)
+      ========================================================== -->
+      <section id="page3" class="page-view gap-5 pb-4">
+        <div class="text-center">
+          <h2 class="urdu-text text-xl font-bold text-softWhite">آپ کی یادیں</h2>
+          <p class="urdu-text text-xs text-mutedText mt-1">تصویر بڑی دیکھنے کے لیے کلک کریں</p>
+        </div>
+
+        <!-- 6 Polaroid Cards Grid -->
+        <div class="grid grid-cols-2 gap-4">
+          <!-- Photo 1 -->
+          <div class="polaroid-card rounded-2xl p-2 pb-3" onclick="openLightbox('1000253148.webp')">
+            <div class="w-full h-[220px] rounded-xl overflow-hidden bg-obsidian border border-white/10 flex items-center justify-center">
+              <img
+                src="1000253148.webp"
+                alt="1000253148.webp"
+                class="photo-img"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden flex-col items-center justify-center p-3 text-center">
+                <span class="text-2xl mb-1">📷</span>
+                <span class="text-[10px] text-cream break-all" dir="ltr">1000253148.webp</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 2 -->
+          <div class="polaroid-card rounded-2xl p-2 pb-3" onclick="openLightbox('1000250367.jpg')">
+            <div class="w-full h-[220px] rounded-xl overflow-hidden bg-obsidian border border-white/10 flex items-center justify-center">
+              <img
+                src="1000250367.jpg"
+                alt="1000250367.jpg"
+                class="photo-img"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden flex-col items-center justify-center p-3 text-center">
+                <span class="text-2xl mb-1">📷</span>
+                <span class="text-[10px] text-cream break-all" dir="ltr">1000250367.jpg</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 3 -->
+          <div class="polaroid-card rounded-2xl p-2 pb-3" onclick="openLightbox('1000250366.jpg')">
+            <div class="w-full h-[220px] rounded-xl overflow-hidden bg-obsidian border border-white/10 flex items-center justify-center">
+              <img
+                src="1000250366.jpg"
+                alt="1000250366.jpg"
+                class="photo-img"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden flex-col items-center justify-center p-3 text-center">
+                <span class="text-2xl mb-1">📷</span>
+                <span class="text-[10px] text-cream break-all" dir="ltr">1000250366.jpg</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 4 -->
+          <div class="polaroid-card rounded-2xl p-2 pb-3" onclick="openLightbox('1000246929.jpg')">
+            <div class="w-full h-[220px] rounded-xl overflow-hidden bg-obsidian border border-white/10 flex items-center justify-center">
+              <img
+                src="1000246929.jpg"
+                alt="1000246929.jpg"
+                class="photo-img"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden flex-col items-center justify-center p-3 text-center">
+                <span class="text-2xl mb-1">📷</span>
+                <span class="text-[10px] text-cream break-all" dir="ltr">1000246929.jpg</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 5 -->
+          <div class="polaroid-card rounded-2xl p-2 pb-3" onclick="openLightbox('1000241305.jpg')">
+            <div class="w-full h-[220px] rounded-xl overflow-hidden bg-obsidian border border-white/10 flex items-center justify-center">
+              <img
+                src="1000241305.jpg"
+                alt="1000241305.jpg"
+                class="photo-img"
+                loading="document.getElementById('openBtn').addEventListener('click', function() {
+    document.getElementById('welcomeScreen').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+});
