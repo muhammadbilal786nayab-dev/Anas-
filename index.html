@@ -1,0 +1,469 @@
+```html
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ہیپی نیو ایئر 2027 - اسماء جبین (ISMA)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Nastaliq Urdu, Tajawal & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Font & Romantic Starry Night Base Styling */
+        body {
+            font-family: 'Noto Nastaliq Urdu', 'Tajawal', serif;
+            background:
+                radial-gradient(circle at 82% 14%, rgba(251, 191, 36, 0.16) 0%, rgba(251, 191, 36, 0) 28%),
+                radial-gradient(circle at 18% 80%, rgba(236, 72, 153, 0.16) 0%, rgba(236, 72, 153, 0) 35%),
+                radial-gradient(circle at top center, #2d1226 0%, #150918 48%, #090612 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .english-font {
+            font-family: 'Playfair Display', serif;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* Better line-height for Urdu Nastaliq */
+        .urdu-text {
+            line-height: 2.3 !important;
+        }
+        
+        .urdu-heading {
+            line-height: 1.9 !important;
+        }
+
+        /* Subtle Glowing Moon */
+        .moon-glow {
+            position: fixed;
+            top: 28px;
+            left: 28px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fef9c3 0%, #fde68a 55%, #f59e0b 100%);
+            box-shadow: 0 0 35px rgba(253, 230, 138, 0.55), 0 0 70px rgba(245, 158, 11, 0.28);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.85;
+        }
+
+        @media (max-width: 640px) {
+            .moon-glow {
+                width: 42px;
+                height: 42px;
+                top: 18px;
+                left: 18px;
+            }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.055);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(244, 194, 114, 0.32);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.58), inset 0 0 28px rgba(244, 194, 114, 0.08);
+        }
+
+        /* Memory Bubble Styling */
+        .memory-bubble {
+            background: linear-gradient(145deg, rgba(61, 20, 42, 0.76), rgba(26, 13, 33, 0.88));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            box-shadow: 0 15px 40px rgba(236, 72, 153, 0.2), 0 0 28px rgba(251, 191, 36, 0.14);
+            animation: floatSlow 5.5s ease-in-out infinite;
+            position: relative;
+        }
+
+        /* Bubble Tail */
+        .memory-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -13px;
+            right: 45px;
+            width: 22px;
+            height: 22px;
+            background: rgba(26, 13, 33, 0.88);
+            border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
+            border-right: 1.5px solid rgba(251, 191, 36, 0.45);
+            transform: rotate(45deg);
+        }
+
+        /* Golden Shimmer Text */
+        .gold-text {
+            background: linear-gradient(90deg, #fde68a, #f59e0b, #fef08a, #f472b6, #fde68a);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 250% center;
+            }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(244, 114, 182, 0.55), 0 0 30px rgba(251, 191, 36, 0.25); }
+            50% { box-shadow: 0 0 28px rgba(244, 114, 182, 0.85), 0 0 45px rgba(251, 191, 36, 0.45); }
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 50%, #f59e0b 100%);
+            animation: pulseGlow 2.8s infinite;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.06);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.96);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            transition: left 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        top 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        transform 0.22s ease;
+        }
+
+        /* Background Canvas */
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating Hearts Burst */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: burstUp 1.8s ease-out forwards;
+        }
+
+        @keyframes burstUp {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.6) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot));
+            }
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(190, 24, 93, 0.94);
+            border: 1px solid rgba(251, 191, 36, 0.65);
+            color: #fff;
+            padding: 10px 26px;
+            border-radius: 9999px;
+            font-size: 0.95rem;
+            z-index: 200;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Page Transition Classes */
+        .page-section {
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .page-hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.95) translateY(20px);
+        }
+
+        .page-visible {
+            display: block;
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            animation: fadeScaleIn 0.65s ease forwards;
+        }
+
+        @keyframes fadeScaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 sm:p-6">
+
+    <!-- Soft Glowing Moon -->
+    <div class="moon-glow" aria-hidden="true"></div>
+
+    <!-- Background Canvas for Twinkling Stars & Soft Sparkles -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Cute Toast Message -->
+    <div id="toast" class="urdu-text">ایسا نہیں ہو سکتا! 💕</div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-md sm:max-w-lg mx-auto my-4">
+
+        <!-- ================= PAGE 1: FIRST ENTRANCE ================= -->
+        <section id="page1" class="page-section page-visible glass-card rounded-3xl p-6 sm:p-10 text-center">
+            
+            <!-- New Year Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200 text-xs sm:text-sm mb-5">
+                <span>✨</span>
+                <span class="english-font tracking-wider font-semibold">Happy New Year 2027</span>
+                <span>✨</span>
+            </div>
+
+            <!-- Crown Icon -->
+            <div class="flex justify-center mb-2">
+                <svg class="w-10 h-10 sm:w-12 sm:h-12 text-amber-300 drop-shadow-[0_0_12px_rgba(251,191,36,0.75)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                </svg>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="urdu-heading text-2xl sm:text-4xl font-bold gold-text mb-3 py-1">
+                ہیپی نیو ایئر میری پیاری شہزادی
+            </h1>
+
+            <!-- Wife's Name Sub-heading -->
+            <div class="my-4 sm:my-5 flex flex-col items-center justify-center">
+                <div class="flex items-center justify-center gap-3">
+                    <span class="text-pink-400 text-lg animate-pulse">💖</span>
+                    <h2 class="urdu-heading text-3xl sm:text-4xl font-bold text-white drop-shadow-[0_2px_10px_rgba(244,114,182,0.5)]">
+                        اسماء جبین
+                    </h2>
+                    <span class="text-pink-400 text-lg animate-pulse">💖</span>
+                </div>
+                <span class="english-font text-amber-300/85 text-sm tracking-[0.28em] mt-1 font-semibold">ISMA JABEEN</span>
+            </div>
+
+            <!-- Soft Divider -->
+            <div class="w-2/3 h-px mx-auto my-5 bg-gradient-to-r from-transparent via-amber-400/50 to-transparent"></div>
+
+            <!-- Prompt Question -->
+            <p class="urdu-text text-lg sm:text-xl text-pink-100/95 mb-8 px-2">
+                اگر آپ انس سے پیار کرتی ہیں تو یس پر کلک کریں
+            </p>
+
+            <!-- Buttons Area -->
+            <div class="relative flex flex-wrap items-center justify-center gap-4 sm:gap-7 min-h-[76px]">
+                <button id="yesBtn" type="button" class="btn-yes urdu-text text-white font-bold text-lg sm:text-xl px-9 py-2.5 rounded-full cursor-pointer select-none min-w-[125px]">
+                    یس (Yes) 💕
+                </button>
+                <button id="noBtn" type="button" class="btn-no urdu-text text-pink-200/90 font-semibold text-base sm:text-lg px-7 py-2.5 rounded-full cursor-pointer select-none min-w-[105px]">
+                    نو (No)
+                </button>
+            </div>
+
+            <!-- Bottom subtle note -->
+            <p class="english-font text-[11px] text-amber-200/45 mt-6 tracking-widest uppercase">
+                Made with love by Anas Bilal
+            </p>
+        </section>
+
+
+        <!-- ================= PAGE 2: MEMORIES PAGE ================= -->
+        <section id="page2" class="page-section page-hidden glass-card rounded-3xl p-6 sm:p-10 text-center">
+            
+            <!-- Top Heading -->
+            <div class="flex items-center justify-center gap-3 mb-7">
+                <span class="text-amber-300 text-xl">✨</span>
+                <h1 class="urdu-heading text-3xl sm:text-4xl font-bold gold-text py-1">
+                    تمہاری یادیں
+                </h1>
+                <span class="text-amber-300 text-xl">✨</span>
+            </div>
+
+            <!-- First Glowing Memory Speech Bubble -->
+            <div class="memory-bubble rounded-3xl px-6 py-7 sm:px-8 sm:py-8 my-6 text-center">
+                <div class="text-pink-400 text-2xl mb-3 drop-shadow-[0_0_8px_rgba(244,114,182,0.8)]">
+                    ❤️
+                </div>
+                <p class="urdu-text text-xl sm:text-2xl text-amber-50 font-medium leading-loose">
+                    آج بھی یاد آتی ہے وہ رات جب آپ نے مجھے کہا تھا کہ اوپر چادر کر لو ٹھنڈ لگ جائے گی، بائیک پہ چھوڑنے جانا ہے۔
+                </p>
+            </div>
+
+            <!-- Second Glowing Memory Speech Bubble -->
+            <div class="memory-bubble rounded-3xl px-6 py-7 sm:px-8 sm:py-8 my-8 text-center" style="animation-delay: -2.5s;">
+                <div class="text-amber-300 text-2xl mb-3 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]">
+                    ✨
+                </div>
+                <p class="urdu-text text-lg sm:text-xl text-pink-50 font-medium leading-loose">
+                    آپ کی ہر بات، ہر مسکراہٹ اور ساتھ گزارے ہوئے ہر لمحے نے میری زندگی کو خوبصورت بنا دیا ہے۔
+                </p>
+            </div>
+
+            <!-- Soft Divider -->
+            <div class="w-2/3 h-px mx-auto my-7 bg-gradient-to-r from-transparent via-amber-400/50 to-transparent"></div>
+
+            <!-- Marriage Proposal Question -->
+            <p class="urdu-text text-xl sm:text-2xl text-amber-100 font-semibold mb-6 px-2">
+                کیا آپ ہم سے شادی کرنا چاہتی ہیں؟
+            </p>
+
+            <!-- Proposal Buttons Area -->
+            <div class="relative flex flex-wrap items-center justify-center gap-4 sm:gap-7 min-h-[72px]">
+                <button id="proposalYesBtn" type="button" class="btn-yes urdu-text text-white font-bold text-lg sm:text-xl px-9 py-2.5 rounded-full cursor-pointer select-none min-w-[125px]">
+                    یس (Yes) 💍
+                </button>
+                <button id="proposalNoBtn" type="button" class="btn-no urdu-text text-pink-200/90 font-semibold text-base sm:text-lg px-7 py-2.5 rounded-full cursor-pointer select-none min-w-[105px]">
+                    نو (No)
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 3: FOREVER TOGETHER ================= -->
+        <section id="page3" class="page-section page-hidden glass-card rounded-3xl p-6 sm:p-10 text-center">
+            
+            <!-- Top Heading -->
+            <div class="flex items-center justify-center gap-3 mb-7">
+                <span class="text-pink-400 text-2xl animate-pulse">💍</span>
+                <h1 class="urdu-heading text-3xl sm:text-4xl font-bold gold-text py-1">
+                    انشاءاللہ ہمیشہ کے لیے
+                </h1>
+                <span class="text-pink-400 text-2xl animate-pulse">💍</span>
+            </div>
+
+            <!-- Large Glowing Romantic Bubble -->
+            <div class="memory-bubble rounded-3xl px-6 py-8 sm:px-8 sm:py-10 my-6 text-center">
+                <div class="text-pink-400 text-3xl mb-4 drop-shadow-[0_0_10px_rgba(244,114,182,0.85)]">
+                    💖
+                </div>
+                <p class="urdu-text text-xl sm:text-2xl text-amber-50 font-medium leading-loose">
+                    جب میں نے آپ کو پہلی بار میسج کیا تھا تو سوچا تھا کہ آپ کے ساتھ اپنی زندگی کے حسین لمحے گزاروں گا، آپ کو اپنی زندگی کا حصہ بناؤں گا اور اب مجھے اس بات کا یقین ہے کہ انشاءاللہ وہ وقت جلدی آئے گا جب آپ میری دلہن بنو گی۔
+                </p>
+            </div>
+
+            <!-- Soft Divider -->
+            <div class="w-2/3 h-px mx-auto my-7 bg-gradient-to-r from-transparent via-amber-400/50 to-transparent"></div>
+
+            <!-- Love Meter Question -->
+            <p class="urdu-text text-xl sm:text-2xl text-amber-100 font-semibold mb-6 px-2">
+                آپ انس سے کتنا پیار کرتی ہو؟
+            </p>
+
+            <!-- Love Buttons Area -->
+            <div class="relative flex flex-wrap items-center justify-center gap-4 sm:gap-7 min-h-[72px]">
+                <button id="loveLotBtn" type="button" class="btn-yes urdu-text text-white font-bold text-lg sm:text-xl px-9 py-2.5 rounded-full cursor-pointer select-none min-w-[135px]">
+                    بہت سارا 💕
+                </button>
+                <button id="loveLittleBtn" type="button" class="btn-no urdu-text text-pink-200/90 font-semibold text-base sm:text-lg px-7 py-2.5 rounded-full cursor-pointer select-none min-w-[115px]">
+                    تھوڑا سا
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 4: FINAL LOVE DECLARATION ================= -->
+        <section id="page4" class="page-section page-hidden glass-card rounded-3xl p-6 sm:p-10 text-center">
+            
+            <!-- Top Heading -->
+            <div class="flex items-center justify-center gap-3 mb-7">
+                <span class="text-pink-400 text-2xl animate-pulse">💖</span>
+                <h1 class="urdu-heading text-3xl sm:text-4xl font-bold gold-text py-1">
+                    بے پناہ محبت
+                </h1>
+                <span class="text-pink-400 text-2xl animate-pulse">💖</span>
+            </div>
+
+            <!-- Large Glowing Romantic Bubble -->
+            <div class="memory-bubble rounded-3xl px-6 py-8 sm:px-8 sm:py-10 my-6 text-center">
+                <div class="text-amber-300 text-3xl mb-4 drop-shadow-[0_0_12px_rgba(251,191,36,0.85)]">
+                    🌊⛰️✨
+                </div>
+                <p class="urdu-text text-xl sm:text-2xl text-amber-50 font-medium leading-loose">
+                    جتنا گہرا سمندر ہے، جتنے اونچے پہاڑ ہیں، جتنا بڑا آسمان ہے ان سے زیادہ پیار انس کے دل میں آپ کے لیے ہے۔
+                </p>
+            </div>
+
+            <!-- Final Signature -->
+            <div class="mt-8 mb-6 flex flex-col items-center">
+                <div class="w-1/2 h-px mb-5 bg-gradient-to-r from-transparent via-pink-400/45 to-transparent"></div>
+                <p class="urdu-text text-xl sm:text-2xl text-amber-200 font-semibold flex items-center gap-2">
+                    <span>ہمیشہ آپ کا، انس بلال</span>
+                    <span class="text-pink-400 animate-pulse">❤️</span>
+                </p>
+                <p class="english-font text-xs text-pink-200/65 tracking-widest mt-1">
+                    Always Yours • Anas Bilal for ISMA JABEEN
+                </p>
+            </div>
+
+            <!-- Single Prominent Button to Page 5 -->
+            <div class="mt-6 flex items-center justify-center">
+                <button id="goToLoveBtn" type="button" class="btn-yes urdu-text text-white font-bold text-base sm:text-lg px-7 py-3 rounded-full cursor-pointer select-none shadow-lg">
+                    بس اس کے بعد اب آئی لو یو ہی بولنا ہے 💕
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 5: I LOVE YOU POPUP PAGE ================= -->
+        <section id="page5" class="page-section page-hidden glass-card rounded-3xl p-6 sm:p-10 text-center">
+            
+            <!-- Top Heading -->
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <span class="text-pink-400 text-2xl animate-pulse">💘</span>
+                <h1 class="english-font text-2xl sm:text-3xl font-bold gold-text py-1">
+                    Just For You, ISMA
+                </h1>
+                <span class="text-pink-400 text-2xl animate-pulse">💘</span>
+            </div>
+
+            <!-- Large Glowing English Love Bubble -->
+            <div class="memory-bubble rounded-3xl px-6 py-8 sm:px-8 sm:py-10 my-6 text-center" dir="ltr">
+                <div class="text-pink-400 text-3xl mb-4 drop-shadow-[0_0_12px_rgba(244,114,182,0.85)]">
+                    🥰❤️✨
+                </div>
+                <p class="english-font text-lg sm:text-2xl text-amber-50 font-semibold leading-relaxed tracking-wide">
+                    I love you meri laado, meri bandri, meri jaan, meri shehzadi, meri kochi, meri shampoo, mera dil, mere gurday, mere jigar ka tukda, meri masoom si pari.
+                </p>
+            </div>
+
+            <!-- Soft Divider -->
+            <div
